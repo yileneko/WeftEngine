@@ -9,10 +9,18 @@ public:
   Application(const Application &) = delete;
   Application &operator=(const Application &) = delete;
 
+  void init(int w, int h, const char *title);
   void init(int w, int h, const char *title, int fps);
-  virtual void run();
+  void run();
+  void kill();
+  void set_target_fps(int fps);
+
+protected:
+  virtual void on_update(double dt) {}
+  virtual void on_draw() {}
 
 private:
   bool initialized_ = false;
+  bool request_close_ = false;
 };
 } // namespace application

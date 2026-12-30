@@ -1,11 +1,31 @@
-#include "core/application.hpp"
+#include "raylib.h"
+#include "weft/application.hpp"
+#include "weft/input.hpp"
+#include <iostream>
 
 using namespace std;
 using namespace application;
+using namespace input;
+
+Input inp;
+
+class MyApp : public Application {
+public:
+  using Application::Application;
+
+protected:
+  void on_update(double dt) override {
+    if (inp.is_key_released(Key::Q)) {
+      kill();
+    }
+  }
+
+  void on_draw() override { ClearBackground(RAYWHITE); }
+};
+
+MyApp app;
 
 int main() {
-  Application app;
-
   app.init(500, 500, "hello weft!", 60);
 
   app.run();
