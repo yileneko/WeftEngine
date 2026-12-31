@@ -1,6 +1,10 @@
 #pragma once
 
 #include "raylib.h"
+#include "weft/types.hpp"
+
+using namespace weft;
+
 namespace input {
 enum class Key {
   A,
@@ -79,8 +83,8 @@ public:
   static bool is_mouse_down(MouseButton b);
   static bool is_mouse_pressed(MouseButton b);
   static bool is_mouse_released(MouseButton b);
-  static Vector2 mouse_position();
-  static Vector2 mouse_delta();
+  static Vec2 mouse_position();
+  static Vec2 mouse_delta();
   static float wheel_delta();
 };
 

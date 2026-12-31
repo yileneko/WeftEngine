@@ -1,5 +1,10 @@
 #include "weft/input.hpp"
+#include "../assist/tools.hpp"
 #include "raylib.h"
+#include "weft/types.hpp"
+
+using namespace weft;
+using namespace assist;
 
 namespace input {
 int key_to_raylib(Key k) {
@@ -158,7 +163,7 @@ bool Input::is_mouse_released(MouseButton b) {
   return IsMouseButtonReleased(mouse_to_raylib(b));
 }
 
-Vector2 Input::mouse_position() { return GetMousePosition(); }
-Vector2 Input::mouse_delta() { return GetMouseDelta(); }
+Vec2 Input::mouse_position() { return vector2_to_vec2(GetMousePosition()); }
+Vec2 Input::mouse_delta() { return vector2_to_vec2(GetMouseDelta()); }
 float Input::wheel_delta() { return GetMouseWheelMove(); }
 } // namespace input

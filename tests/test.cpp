@@ -1,11 +1,14 @@
 #include "raylib.h"
 #include "weft/application.hpp"
 #include "weft/input.hpp"
+#include "weft/render.hpp"
+#include "weft/types.hpp"
 #include <iostream>
 
 using namespace std;
 using namespace application;
 using namespace input;
+using namespace render;
 
 Input inp;
 
@@ -20,7 +23,7 @@ protected:
     }
   }
 
-  void on_draw() override { ClearBackground(RAYWHITE); }
+  void on_draw() override { clear_background(WEFT_WHITE); }
 };
 
 MyApp app;
