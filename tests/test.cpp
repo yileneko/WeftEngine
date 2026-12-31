@@ -23,7 +23,12 @@ protected:
     }
   }
 
-  void on_draw() override { clear_background(WEFT_WHITE); }
+  void on_draw() override {
+    clear_background(WEFT_WHITE);
+
+    draw_rect({0, 0, 50, 50}, WEFT_BLACK);
+    draw_text("hello weft!", {0, 100}, 18, WEFT_RED);
+  }
 };
 
 MyApp app;
