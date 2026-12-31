@@ -15,11 +15,16 @@ public:
   void kill();
   void set_target_fps(int fps);
 
+  int get_width();
+  int get_height();
+
 protected:
   virtual void on_update(double dt) {}
   virtual void on_draw() {}
 
 private:
+  int width_, height_;
+
   bool initialized_ = false;
   bool request_close_ = false;
 };

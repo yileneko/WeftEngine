@@ -1,4 +1,4 @@
-add_executable(weft-tests test.cpp)
+add_executable(weft-tests move_box/test.cpp)
 
 target_link_libraries(weft-tests PRIVATE weft::weft)
 

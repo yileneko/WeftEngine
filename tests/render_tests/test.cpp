@@ -27,6 +27,8 @@ protected:
     clear_background(WEFT_WHITE);
 
     draw_rect({0, 0, 50, 50}, WEFT_BLACK);
+    draw_rect_lines({0, 0, 50, 50}, 5, WEFT_GREEN);
+    draw_circle({50, 50}, 25, WEFT_BLUE);
     draw_text("hello weft!", {0, 100}, 18, WEFT_RED);
   }
 };
