@@ -2,8 +2,6 @@
 #include <cstdint>
 #include <math.h>
 
-using namespace std;
-
 namespace weft {
 struct Vec2 {
   float x = 0.0f, y = 0.0f;

@@ -147,6 +147,7 @@ int mouse_to_raylib(MouseButton b) {
   case MouseButton::Right:
     return MOUSE_BUTTON_RIGHT;
   }
+  return KEY_NULL;
 }
 
 bool Input::is_key_down(Key k) { return IsKeyDown(key_to_raylib(k)); }
@@ -163,7 +164,7 @@ bool Input::is_mouse_released(MouseButton b) {
   return IsMouseButtonReleased(mouse_to_raylib(b));
 }
 
-Vec2 Input::mouse_position() { return vector2_to_vec2(GetMousePosition()); }
-Vec2 Input::mouse_delta() { return vector2_to_vec2(GetMouseDelta()); }
+Vec2 Input::mouse_position() { return from_rlvec(GetMousePosition()); }
+Vec2 Input::mouse_delta() { return from_rlvec(GetMouseDelta()); }
 float Input::wheel_delta() { return GetMouseWheelMove(); }
 } // namespace input

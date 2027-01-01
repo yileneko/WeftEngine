@@ -1,13 +1,23 @@
 #include "weft/render.hpp"
+#include "../assist/tools.hpp"
 #include "raylib.h"
+#include "weft/camera.hpp"
 #include "weft/types.hpp"
 
+using namespace assist;
+
 namespace render {
-::Color to_rlcolor(render::Color c) { return ::Color{c.r, c.g, c.b, c.a}; }
-Rectangle to_rlrect(Rect r) { return Rectangle{r.x, r.y, r.w, r.h}; };
+void begin_camera(const camera::Camera &cam) {
+  ::Camera2D rl{};
+  rl.offset = to_rlvec(cam.offset());
+  rl.rotation = cam.rotation;
+  rl.target = to_rlvec(cam.target);
+  rl.zoom = cam.zoom;
+  BeginMode2D(rl);
+}
+void end_camera() { EndMode2D(); }
 
 void clear_background(render::Color c) { ClearBackground(to_rlcolor(c)); }
-
 void draw_rect(Rect r, render::Color c) {
   DrawRectangleRec(to_rlrect(r), to_rlcolor(c));
 }

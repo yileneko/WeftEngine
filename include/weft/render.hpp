@@ -1,5 +1,6 @@
 #pragma once
 
+#include "camera.hpp"
 #include "types.hpp"
 #include <cstdint>
 
@@ -16,6 +17,9 @@ inline const Color WEFT_BLUE = {0, 0, 255, 255};
 inline const Color WEFT_RED = {255, 0, 0, 255};
 inline const Color WEFT_GREEN = {0, 255, 0, 255};
 inline const Color WEFT_YELLOW = {255, 255, 0, 255};
+
+void begin_camera(const camera::Camera &cam);
+void end_camera();
 
 void clear_background(Color c);
 void draw_rect(Rect r, Color c);
