@@ -67,23 +67,20 @@ protected:
     cam_.viewport =
         Vec2{static_cast<float>(get_width()), static_cast<float>(get_height())};
 
-    bool zoomed = false;
     const float wheel = Input::wheel_delta();
     if (wheel != 0.0f) {
       const float nz =
           std::clamp(cam_.zoom * std::pow(1.06f, wheel), 0.25f, 4.0f);
-      cam_.zoom_at(Input::mouse_position(), nz);
-      zoomed = true;
+      const Vec2 d = cam_.zoom_at(Input::mouse_position(), nz);
+      cam_.zoom = nz;
+      follow_.nudge(d);
     }
 
     if (smooth_) {
-      if (!(protect_zoom_ && zoomed)) {
-        follow_.update(cam_, pos_, fdt);
-      }
+      follow_.update(cam_, pos_, fdt);
     } else {
-      cam_.look_at(pos_);
+      follow_.snap_to(cam_, pos_);
     }
-
     const Vec2 d{pos_.x - cam_.target.x, pos_.y - cam_.target.y};
     lag_ = std::sqrt(d.x * d.x + d.y * d.y);
 

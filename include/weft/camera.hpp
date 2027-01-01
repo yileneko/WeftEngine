@@ -22,6 +22,15 @@ struct Camera {
     }
     return rel + offset();
   }
+  Vec2 screen_to_world(Vec2 s, float z) const {
+    Vec2 rel = s - offset();
+    if (rotation != 0.0f) {
+      const float rad = rotation * 0.017453292519943295f;
+      const float c = std::cos(rad), s = std::sin(rad);
+      rel = {rel.x * c - rel.y * s, rel.x * s + rel.y * c};
+    }
+    return rel * (1.0f / z) + target;
+  }
   Vec2 screen_to_world(Vec2 s) const {
     Vec2 rel = s - offset();
     if (rotation != 0.0f) {
@@ -38,13 +47,12 @@ struct Camera {
     return {tl.x, tl.y, br.x - tl.x, br.y - tl.y};
   }
 
-  void look_at(Vec2 world_pt) { target = world_pt; }
+  Vec2 look_at(Vec2 world_pt) { return world_pt; }
 
-  void zoom_at(Vec2 screen_pt, float z) {
+  Vec2 zoom_at(Vec2 screen_pt, float z) {
     const Vec2 before = screen_to_world(screen_pt);
-    zoom = z;
-    const Vec2 after = screen_to_world(screen_pt);
-    target += before - after;
+    const Vec2 after = screen_to_world(screen_pt, z);
+    return before - after;
   }
 };
 } // namespace camera
